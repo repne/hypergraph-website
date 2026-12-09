@@ -1,0 +1,304 @@
+/* ==========================================================================
+   Hypergraph Limited — Static Stylesheet (Zero JavaScript)
+   Palette derived directly from assets/logo.svg:
+     Cloud Blue : #356aa2
+     AI Orange  : #dd5d06
+     Node Stone : #dbd6ca
+   ========================================================================== */
+
+:root {
+  --bg: #0b0e13;
+  --surface: #12161e;
+  --surface-hover: #151a24;
+  --border: #222936;
+  --border-subtle: #1b212d;
+
+  --text: #ece8df;
+  --text-muted: #9aa4b5;
+  --node: #dbd6ca;
+
+  --cloud: #356aa2;
+  --cloud-bright: #5e97d1;
+  --cloud-tint: rgba(53, 106, 162, 0.14);
+
+  --ai: #dd5d06;
+  --ai-bright: #f28336;
+  --ai-tint: rgba(221, 93, 6, 0.14);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  --radius: 14px;
+  --max-width: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(53, 106, 162, 0.14), transparent 70%),
+    radial-gradient(60% 45% at 85% 0%, rgba(221, 93, 6, 0.12), transparent 70%),
+    var(--bg);
+}
+
+/* Page shell
+   -------------------------------------------------------------------------- */
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem) 3rem;
+}
+
+/* Header / Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.brand-logo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--node);
+  opacity: 0.85;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.lead {
+  margin: 0;
+  max-width: 66ch;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--text-muted);
+}
+
+/* Two-Column Services Grid
+   -------------------------------------------------------------------------- */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.column::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+}
+
+.column--cloud::before {
+  background: linear-gradient(90deg, var(--cloud), var(--cloud-bright));
+}
+
+.column--ai::before {
+  background: linear-gradient(90deg, var(--ai), var(--ai-bright));
+}
+
+.column--cloud:hover {
+  border-color: rgba(94, 151, 209, 0.45);
+  background-color: var(--surface-hover);
+}
+
+.column--ai:hover {
+  border-color: rgba(242, 131, 54, 0.45);
+  background-color: var(--surface-hover);
+}
+
+.column-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.column-header h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.column-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Service Bullet List
+   -------------------------------------------------------------------------- */
+
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.service-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.column--cloud .service-list li::before {
+  background-color: var(--cloud-bright);
+  box-shadow: 0 0 0 3px var(--cloud-tint);
+}
+
+.column--ai .service-list li::before {
+  background-color: var(--ai-bright);
+  box-shadow: 0 0 0 3px var(--ai-tint);
+}
+
+.service-list strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.service-list span {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Footer
+   -------------------------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--node);
+  opacity: 0.75;
+}
+
+/* Responsive & Accessibility
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 820px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-logo {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column {
+    transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .column {
+    background: #ffffff;
+    border-color: #cccccc;
+    break-inside: avoid;
+  }
+
+  .lead,
+  .column-intro,
+  .service-list span,
+  .footer {
+    color: #333333;
+  }
+}
