@@ -27,12 +27,24 @@ fi
 SITE_TREE="$(git rev-parse HEAD:site)"
 SRC_SHA="$(git rev-parse --short HEAD)"
 
+# Prefer origin/gh-pages if it has moved ahead (e.g. GitHub UI CNAME commits)
+PARENT=""
 if git show-ref --verify --quiet refs/heads/gh-pages; then
-  CURRENT_TREE="$(git rev-parse gh-pages^{tree})"
+  PARENT="$(git rev-parse refs/heads/gh-pages)"
+fi
+if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+  REMOTE_TIP="$(git rev-parse refs/remotes/origin/gh-pages)"
+  if [[ -z "$PARENT" ]] || git merge-base --is-ancestor "$PARENT" "$REMOTE_TIP"; then
+    PARENT="$REMOTE_TIP"
+  fi
+fi
+
+if [[ -n "$PARENT" ]]; then
+  CURRENT_TREE="$(git rev-parse "${PARENT}^{tree}")"
   if [[ "$CURRENT_TREE" == "$SITE_TREE" ]]; then
+    git update-ref refs/heads/gh-pages "$PARENT"
     echo "gh-pages already matches HEAD:site ($SRC_SHA)."
   else
-    PARENT="$(git rev-parse refs/heads/gh-pages)"
     COMMIT="$(git commit-tree "$SITE_TREE" -p "$PARENT" -m "Deploy site from $SRC_SHA")"
     git update-ref refs/heads/gh-pages "$COMMIT"
     echo "Updated gh-pages -> $(git rev-parse --short "$COMMIT") (from $SRC_SHA)"
