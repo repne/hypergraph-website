@@ -367,7 +367,7 @@ h1 {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.column-header h2 {
+.column-header h3 {
   margin: 0 0 0.45rem;
   font-size: clamp(1.45rem, 2.4vw, 1.85rem);
   font-weight: 650;
