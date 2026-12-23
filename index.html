@@ -87,15 +87,15 @@
 
         <div class="publication-grid">
           <article class="pub-card">
-            <p class="pub-meta">Preprint &middot; v1.0.0 &middot; Dec 2026</p>
+            <p class="pub-meta">Technical Report &middot; v1.0.0 &middot; Dec 2026</p>
             <h3>
-              <a href="papers/scry-v1.0.0.pdf">Scry: Zero-Decode Prefill Control for Multi-Hop Retrieval</a>
+              <a href="papers/isoindex-v1.0.0.pdf">IsoIndex: Two-Pass 2-Bit Indexing for Sparse Attention</a>
             </h3>
             <p class="pub-summary">
-              A standalone 0.8B prefill controller (533&nbsp;MiB in mixed W4/W8) that handles multi-hop passage selection, sufficiency stopping, and bridge-term extraction in ~19&nbsp;ms with zero generated tokens, lifting Exact Match by +4.7 to +24.5&nbsp;pp across five frozen LLMs.
+              Two-pass 2-bit sparse-attention indexer in pure CuTeDSL for Blackwell (SM120) that screens 256K keys at 8.5&nbsp;B/tok via closed-form ReLU intervals and refines ~3%, cutting indexer VRAM 2.6&ndash;3.9&times; and speeding up 256K indexing 3.3&times; over unsorted BF16.
             </p>
             <div class="pub-actions">
-              <a class="pub-btn pub-btn--primary" href="papers/scry-v1.0.0.pdf">
+              <a class="pub-btn pub-btn--primary" href="papers/isoindex-v1.0.0.pdf">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9.5 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 1.5Z"/>
                   <path d="M9.5 1.5v4h4"/>
@@ -104,34 +104,7 @@
               </a>
               <a
                 class="pub-btn"
-                href="https://github.com/repne/scry-paper"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>GitHub</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="pub-card">
-            <p class="pub-meta">Preprint &middot; v1.2.0 &middot; Dec 2026</p>
-            <h3>
-              <a href="papers/scry-2-v1.2.0.pdf">Scry 2: Zero-Decode Subset Routing for Single- and Multi-Hop Retrieval</a>
-            </h3>
-            <p class="pub-summary">
-              Adds bidirectional candidate attention inside 25% full-attention layers and a 162-subset routing head with hedging-free Bayes decoding, scaling across 1&ndash;4-hop queries up to 30K+ tokens while speeding up a frozen 35B MoE reader up to 2.27&times;.
-            </p>
-            <div class="pub-actions">
-              <a class="pub-btn pub-btn--primary" href="papers/scry-2-v1.2.0.pdf">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9.5 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 1.5Z"/>
-                  <path d="M9.5 1.5v4h4"/>
-                </svg>
-                <span>Read PDF</span>
-              </a>
-              <a
-                class="pub-btn"
-                href="https://github.com/repne/scry-2-paper"
+                href="https://github.com/repne/isoindex"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -168,15 +141,15 @@
           </article>
 
           <article class="pub-card">
-            <p class="pub-meta">Technical Report &middot; v1.0.0 &middot; Dec 2026</p>
+            <p class="pub-meta">Preprint &middot; v1.2.0 &middot; Dec 2026</p>
             <h3>
-              <a href="papers/isoindex-v1.0.0.pdf">IsoIndex: Two-Pass 2-Bit Indexing for Sparse Attention</a>
+              <a href="papers/scry-2-v1.2.0.pdf">Scry 2: Zero-Decode Subset Routing for Single- and Multi-Hop Retrieval</a>
             </h3>
             <p class="pub-summary">
-              Two-pass 2-bit sparse-attention indexer in pure CuTeDSL for Blackwell (SM120) that screens 256K keys at 8.5&nbsp;B/tok via closed-form ReLU intervals and refines ~3%, cutting indexer VRAM 2.6&ndash;3.9&times; and speeding up 256K indexing 3.3&times; over unsorted BF16.
+              Adds bidirectional candidate attention inside 25% full-attention layers and a 162-subset routing head with hedging-free Bayes decoding, scaling across 1&ndash;4-hop queries up to 30K+ tokens while speeding up a frozen 35B MoE reader up to 2.27&times;.
             </p>
             <div class="pub-actions">
-              <a class="pub-btn pub-btn--primary" href="papers/isoindex-v1.0.0.pdf">
+              <a class="pub-btn pub-btn--primary" href="papers/scry-2-v1.2.0.pdf">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9.5 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 1.5Z"/>
                   <path d="M9.5 1.5v4h4"/>
@@ -185,7 +158,34 @@
               </a>
               <a
                 class="pub-btn"
-                href="https://github.com/repne/isoindex"
+                href="https://github.com/repne/scry-2-paper"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <p class="pub-meta">Preprint &middot; v1.0.0 &middot; Dec 2026</p>
+            <h3>
+              <a href="papers/scry-v1.0.0.pdf">Scry: Zero-Decode Prefill Control for Multi-Hop Retrieval</a>
+            </h3>
+            <p class="pub-summary">
+              A standalone 0.8B prefill controller (533&nbsp;MiB in mixed W4/W8) that handles multi-hop passage selection, sufficiency stopping, and bridge-term extraction in ~19&nbsp;ms with zero generated tokens, lifting Exact Match by +4.7 to +24.5&nbsp;pp across five frozen LLMs.
+            </p>
+            <div class="pub-actions">
+              <a class="pub-btn pub-btn--primary" href="papers/scry-v1.0.0.pdf">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 1.5Z"/>
+                  <path d="M9.5 1.5v4h4"/>
+                </svg>
+                <span>Read PDF</span>
+              </a>
+              <a
+                class="pub-btn"
+                href="https://github.com/repne/scry-paper"
                 target="_blank"
                 rel="noopener noreferrer"
               >
